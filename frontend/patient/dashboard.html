@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Patient Dashboard</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo-dot">+</div> Patient<small>Dashboard</small></div>
+    <button class="nav-item active" data-section="overview">📋 Overview</button>
+    <button class="nav-item" data-section="appointment">📅 Appointment</button>
+    <button class="nav-item" data-section="bills">💳 My Bills</button>
+    <button class="nav-item" data-section="emergency">🚨 Emergency</button>
+    <button class="nav-item" data-section="complaint">📝 Complaints</button>
+    <div class="spacer"></div>
+    <button class="logout" onclick="logout()">Logout</button>
+  </aside>
+  <main class="main">
+    <div class="main-header">
+      <h1 id="page-title">Overview</h1>
+      <div class="user-pill" id="user-pill"></div>
+    </div>
+
+    <section class="section active" data-section="overview">
+      <div class="stats-grid" id="stats"></div>
+      <div class="card"><h3>Doctor & Treatment Info</h3><div id="info"></div></div>
+    </section>
+
+    <section class="section" data-section="appointment">
+      <div class="card">
+        <h3>Book Appointment</h3>
+        <form onsubmit="bookAppointment(event)">
+          <div class="form-group"><label>Describe your disease / symptoms</label>
+            <textarea name="disease" rows="4" required></textarea>
+          </div>
+          <button class="btn btn-primary">Submit appointment request</button>
+        </form>
+      </div>
+      <div class="card"><h3>My Appointments</h3><div id="appts"></div></div>
+    </section>
+
+    <section class="section" data-section="bills">
+      <div class="card"><h3>My Bills</h3><div id="bills"></div></div>
+    </section>
+
+    <section class="section" data-section="emergency">
+      <div class="card">
+        <h3>🚨 Emergency Doctor Request</h3>
+        <p style="color:var(--muted);margin-bottom:14px">Use this if your allotted doctor is on leave and you need urgent help. Admin will be notified instantly.</p>
+        <form onsubmit="sendEmergency(event)">
+          <div class="form-group"><label>Brief message</label>
+            <textarea name="message" rows="3" placeholder="Describe your emergency" required></textarea>
+          </div>
+          <button class="emergency-btn">🚨 Send Emergency Alert to Admin</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" data-section="complaint">
+      <div class="card">
+        <h3>Raise a Complaint</h3>
+        <form onsubmit="submitComplaint(event)">
+          <div class="row">
+            <div class="form-group"><label>Category</label>
+              <select name="category" required>
+                <option value="light">Light</option>
+                <option value="fan">Fan</option>
+                <option value="bed">Bed</option>
+                <option value="machine">Machine</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group"><label>Message</label><textarea name="message" rows="3" required></textarea></div>
+          <button class="btn btn-primary">Submit complaint</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/js/api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo-dot">+</div> Admin<small>Dashboard</small></div>
+    <button class="nav-item active" data-section="overview">📊 Overview</button>
+    <button class="nav-item" data-section="staff">👥 Doctors & Staff</button>
+    <button class="nav-item" data-section="patients">🧑‍⚕️ Patients</button>
+    <button class="nav-item" data-section="leaves">📅 Leave Requests</button>
+    <button class="nav-item" data-section="bills">💳 Bills</button>
+    <button class="nav-item" data-section="complaints">📝 Complaints</button>
+    <button class="nav-item" data-section="emergency">🚨 Emergency</button>
+    <div class="spacer"></div>
+    <button class="logout" onclick="logout()">Logout</button>
+  </aside>
+  <main class="main">
+    <div class="main-header"><h1 id="page-title">Overview</h1><div class="user-pill" id="user-pill"></div></div>
+
+    <section class="section active" data-section="overview">
+      <div class="stats-grid" id="stats"></div>
+      <div class="card">
+        <h3>Update Beds</h3>
+        <form onsubmit="updateBeds(event)" class="row">
+          <div class="form-group"><label>Total beds</label><input type="number" name="total_beds" /></div>
+          <div class="form-group"><label>Available beds</label><input type="number" name="available_beds" /></div>
+          <div class="form-group" style="display:flex;align-items:flex-end"><button class="btn btn-primary">Update</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" data-section="staff">
+      <div class="card">
+        <h3>Add Doctor / Billing Staff</h3>
+        <form onsubmit="addStaff(event)">
+          <div class="row">
+            <div class="form-group"><label>Name</label><input name="name" required /></div>
+            <div class="form-group"><label>Email</label><input type="email" name="email" required /></div>
+          </div>
+          <div class="row">
+            <div class="form-group"><label>Password</label><input type="password" name="password" required /></div>
+            <div class="form-group"><label>Role</label>
+              <select name="role"><option value="doctor">Doctor</option><option value="billing">Billing</option></select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="form-group"><label>Phone</label><input name="phone" /></div>
+            <div class="form-group"><label>Specialty (doctor only)</label><input name="specialty" /></div>
+          </div>
+          <button class="btn btn-primary">Add staff</button>
+        </form>
+      </div>
+      <div class="card"><h3>Doctors</h3><div id="doctors"></div></div>
+    </section>
+
+    <section class="section" data-section="patients">
+      <div class="card"><h3>Patients — allot doctor & ward</h3><div id="patients"></div></div>
+    </section>
+
+    <section class="section" data-section="leaves">
+      <div class="card"><h3>Leave Requests</h3><div id="leaves"></div></div>
+    </section>
+
+    <section class="section" data-section="bills">
+      <div class="card"><h3>All Bills</h3><div id="bills"></div></div>
+    </section>
+
+    <section class="section" data-section="complaints">
+      <div class="card"><h3>Complaints (staff & patients)</h3><div id="complaints"></div></div>
+    </section>
+
+    <section class="section" data-section="emergency">
+      <div class="card">
+        <h3>Send Emergency Message to Ambulance Driver</h3>
+        <form onsubmit="sendAmbulance(event)">
+          <div class="form-group"><label>Message</label><textarea name="message" rows="3" required></textarea></div>
+          <button class="emergency-btn">🚑 Dispatch Ambulance</button>
+        </form>
+      </div>
+      <div class="card"><h3>Patient Emergency Alerts</h3><div id="emergencies"></div></div>
+    </section>
+  </main>
+</div>
+<script src="/js/api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

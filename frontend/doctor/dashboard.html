@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Doctor Dashboard</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="dash">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo-dot">+</div> Doctor<small>Dashboard</small></div>
+    <button class="nav-item active" data-section="overview">📋 Overview</button>
+    <button class="nav-item" data-section="patients">🧑‍⚕️ My Patients</button>
+    <button class="nav-item" data-section="leave">📅 Leave</button>
+    <button class="nav-item" data-section="complaint">📝 Complaint</button>
+    <div class="spacer"></div>
+    <button class="logout" onclick="logout()">Logout</button>
+  </aside>
+  <main class="main">
+    <div class="main-header"><h1 id="page-title">Overview</h1><div class="user-pill" id="user-pill"></div></div>
+
+    <section class="section active" data-section="overview">
+      <div class="stats-grid" id="stats"></div>
+    </section>
+
+    <section class="section" data-section="patients">
+      <div class="card"><h3>Patients allotted to me</h3><div id="patients"></div></div>
+    </section>
+
+    <section class="section" data-section="leave">
+      <div class="card">
+        <h3>Submit Leave Request <span style="font-size:12px;color:var(--muted);font-weight:500">(must be ≥3 days in advance)</span></h3>
+        <form onsubmit="submitLeave(event)">
+          <div class="row">
+            <div class="form-group"><label>From</label><input type="date" name="from_date" required /></div>
+            <div class="form-group"><label>To</label><input type="date" name="to_date" required /></div>
+          </div>
+          <div class="form-group"><label>Reason</label><textarea name="reason" rows="3"></textarea></div>
+          <button class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+      <div class="card"><h3>My Leave Requests</h3><div id="leaves"></div></div>
+    </section>
+
+    <section class="section" data-section="complaint">
+      <div class="card">
+        <h3>Raise Complaint</h3>
+        <form onsubmit="submitComplaint(event)">
+          <div class="form-group"><label>Category</label>
+            <select name="category"><option>light</option><option>fan</option><option>bed</option><option>machine</option><option>other</option></select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea name="message" rows="3" required></textarea></div>
+          <button class="btn btn-primary">Submit</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="/js/api.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

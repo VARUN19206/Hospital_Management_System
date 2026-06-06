@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MediCare HMS — Megan Hospital</title>
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<div class="home-wrap">
+
+  <header class="home-header">
+    <div class="logo-dot">+</div>
+    <div>
+      <div class="brand">Megan Hospital</div>
+      <div style="font-size:11px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-top:-2px">Shivamogga · Hospital Management System</div>
+    </div>
+    <div style="margin-left:auto;display:flex;align-items:center;gap:20px">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-muted)">
+        <span class="status-dot online"></span> Systems online
+      </div>
+      <div style="font-size:12px;color:var(--text-muted)" id="live-time"></div>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <div class="home-inner">
+
+      <div class="home-eyebrow">Integrated Healthcare Platform</div>
+
+      <h1 class="home-title">
+        Advanced Care,<br>
+        <span class="accent">Seamlessly Connected</span>
+      </h1>
+
+      <p class="home-sub">Choose your portal to access the Megan Hospital Management System</p>
+
+      <div class="portal-grid">
+
+        <a href="/patient/login.html" class="portal-card patient">
+          <div class="portal-icon-wrap">🧑‍⚕️</div>
+          <div class="portal-title">Patient Portal</div>
+          <div class="portal-desc">View appointments, medications, billing history & send emergency alerts</div>
+          <div class="portal-arrow">→</div>
+        </a>
+
+        <a href="/doctor/login.html" class="portal-card doctor">
+          <div class="portal-icon-wrap">👨‍⚕️</div>
+          <div class="portal-title">Doctor Portal</div>
+          <div class="portal-desc">Manage patients, prescriptions, duty schedules & leave requests</div>
+          <div class="portal-arrow">→</div>
+        </a>
+
+        <a href="/admin/login.html" class="portal-card admin">
+          <div class="portal-icon-wrap">🛡️</div>
+          <div class="portal-title">Admin Portal</div>
+          <div class="portal-desc">Oversee staff, bed management, complaints & operational controls</div>
+          <div class="portal-arrow">→</div>
+        </a>
+
+        <a href="/billing/login.html" class="portal-card billing">
+          <div class="portal-icon-wrap">💳</div>
+          <div class="portal-title">Billing Portal</div>
+          <div class="portal-desc">Generate invoices, manage payments & process patient discharges</div>
+          <div class="portal-arrow">→</div>
+        </a>
+
+      </div>
+
+      <!-- Stats strip -->
+      <div style="display:flex;gap:0;margin-top:48px;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;background:var(--bg-surface)">
+        <div style="flex:1;padding:20px 24px;border-right:1px solid var(--border);text-align:center">
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--blue)">500+</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Beds Available</div>
+        </div>
+        <div style="flex:1;padding:20px 24px;border-right:1px solid var(--border);text-align:center">
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--teal)">120+</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Specialist Doctors</div>
+        </div>
+        <div style="flex:1;padding:20px 24px;border-right:1px solid var(--border);text-align:center">
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--violet)">24/7</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Emergency Services</div>
+        </div>
+        <div style="flex:1;padding:20px 24px;text-align:center">
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:800;color:var(--amber)">98%</div>
+          <div style="font-size:12px;color:var(--text-muted);margin-top:4px">Patient Satisfaction</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer style="padding:20px 48px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1">
+    <div style="font-size:12px;color:var(--text-muted)">© 2026 Megan Hospital, Shivamogga. All rights reserved.</div>
+    
+    <div style="display:flex;align-items:center;gap:14px">
+  <div style="font-size:12px;color:var(--text-muted)">
+    Powered by MediCare HMS v3.0
+  </div>
+
+  <div style="text-align:center">
+    <img 
+  src="image.png"
+  alt="Hospital Location QR"
+  style="
+    width:120px;
+    height:120px;
+    border-radius:10px;
+    background:white;
+    padding:6px;
+    object-fit:contain;
+  "
+    />
+    <div style="font-size:10px;color:var(--text-muted)">
+      Scan Location
+    </div>
+  </div>
+</div>
+
+  </footer>
+
+</div>
+
+<script>
+function updateTime() {
+  document.getElementById('live-time').textContent = new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+}
+updateTime();
+setInterval(updateTime, 1000);
+</script>
+</body>
+</html>
